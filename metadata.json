@@ -1,0 +1,5 @@
+{
+  "name": "Global Travel Planner",
+  "description": "A smart travel planning platform to explore destinations globally, create itineraries, and calculate travel budgets.",
+  "requestFramePermissions": ["geolocation"]
+}

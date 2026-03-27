@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Display name" },
+        "email": { "type": "string", "format": "email", "description": "User email" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when user was created" }
+      },
+      "required": ["name", "email", "createdAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "Travel plan details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID" },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "placeName": { "type": "string" },
+              "country": { "type": "string" },
+              "lat": { "type": "number" },
+              "lng": { "type": "number" }
+            }
+          }
+        },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "itinerary": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "totalBudget": { "type": "number" },
+        "budgetBreakdown": {
+          "type": "object",
+          "properties": {
+            "travel": { "type": "number" },
+            "hotel": { "type": "number" },
+            "food": { "type": "number" },
+            "transport": { "type": "number" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "destinations", "startDate", "endDate", "totalBudget", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile document"
+    },
+    "/trips/{tripId}": {
+      "schema": "Trip",
+      "description": "Trip plan document"
+    }
+  }
+}
